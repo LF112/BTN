@@ -11,8 +11,8 @@ import styled from 'styled-components'
 
 import Button from 'components/reusable/Button'
 import { DefaultCard } from 'components/reusable/Card'
-import { ReactComponent as WaitToDo_ICON } from 'assets/svg/global_waittodo.svg'
-import { ReactComponent as Running_ICON } from 'assets/svg/global_running.svg'
+import WaitToDo_ICON from 'assets/svg/global_waittodo.svg?react'
+import Running_ICON from 'assets/svg/global_running.svg?react'
 import { CloseOutlined, CheckOutlined } from '@ant-design/icons'
 //[ components ]
 

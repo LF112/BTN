@@ -9,7 +9,7 @@ import React from 'react'
 import styled from 'styled-components'
 //[ package ]
 
-import { ReactComponent as VersionIcon } from 'assets/svg/global_version.svg'
+import VersionIcon from 'assets/svg/global_version.svg?react'
 //[ assets ]
 
 import { useApiState, $ } from 'store/api'

@@ -13,7 +13,7 @@ import SystemIcon from './SystemIcon'
 import { BadgeIcon } from 'components/reusable/BadgeIcon'
 //[ components ]
 
-import { ReactComponent as PythonIcon } from 'assets/svg/global_python.svg'
+import PythonIcon from 'assets/svg/global_python.svg?react'
 //[ assets ]
 
 //=> DOM

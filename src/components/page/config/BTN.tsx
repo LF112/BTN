@@ -13,7 +13,7 @@ import Package from '../../../../package.json'
 import { DefaultCard } from 'components/reusable/Card'
 //[ Components ]
 
-import { ReactComponent as BTN_ICON } from 'assets/svg/global_btn.svg'
+import BTN_ICON from 'assets/svg/global_btn.svg?react'
 
 //=> DOM
 export default () => {

@@ -8,12 +8,12 @@
 import React from 'react'
 //[ package ]
 
-import { ReactComponent as WinOS } from 'assets/svg/system_windows.svg'
-import { ReactComponent as CentOS } from 'assets/svg/system_centos.svg'
-import { ReactComponent as Ubuntu } from 'assets/svg/system_ubuntu.svg'
-import { ReactComponent as Debian } from 'assets/svg/system_debian.svg'
-import { ReactComponent as Fedora } from 'assets/svg/system_fedora.svg'
-import { ReactComponent as Linux } from 'assets/svg/system_linux.svg'
+import WinOS from 'assets/svg/system_windows.svg?react'
+import CentOS from 'assets/svg/system_centos.svg?react'
+import Ubuntu from 'assets/svg/system_ubuntu.svg?react'
+import Debian from 'assets/svg/system_debian.svg?react'
+import Fedora from 'assets/svg/system_fedora.svg?react'
+import Linux from 'assets/svg/system_linux.svg?react'
 //[ assets ]
 
 export default {
