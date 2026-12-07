@@ -15,8 +15,8 @@ import {
 } from '@ant-design/icons'
 //[ package ]
 
-import { ReactComponent as IconXterm } from 'assets/svg/sidebar_xterm.svg'
-import { ReactComponent as IconFTP } from 'assets/svg/sidebar_ftp.svg'
+import IconXterm from 'assets/svg/sidebar_xterm.svg?react'
+import IconFTP from 'assets/svg/sidebar_ftp.svg?react'
 //[ assets ]
 
 export default [

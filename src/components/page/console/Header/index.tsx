@@ -14,7 +14,7 @@ import BadgeIcon from 'components/reusable/BadgeIcon'
 import VersionInfo from 'components/page/console/Header/VersionInfo'
 //[ components ]
 
-import { ReactComponent as FreeIcon } from 'assets/svg/global_link.svg'
+import FreeIcon from 'assets/svg/global_link.svg?react'
 //[ assets ]
 
 import { useApiState, $ } from 'store/api'

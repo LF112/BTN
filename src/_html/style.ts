@@ -10,7 +10,7 @@ import { createGlobalStyle } from 'styled-components'
 
 import { AnimationCSS } from './animation'
 import './fonts.css'
-import ElementCSS from 'assets/element-ui-icon/index.css'
+import ElementCSS from 'assets/element-ui-icon/index.css?inline'
 //[ css ]
 
 //=> Style | '全局样式'

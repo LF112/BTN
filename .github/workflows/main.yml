@@ -1,54 +1,57 @@
-#  _     _____ _ _ ____    _   _ _____ _____
-# | |   |  ___/ / |___   |  | | ____|_   _|
-# | |   | |_  | | | __) | |  | |  _|   | |
-# | |___|  _| | | |/ __/ _| |  | |___  | |
-# |_____|_|   |_|_|_____(_)_| _|_____| |_|
-
-name: Auto Update Version CI
+name: Build and update version
 
 on:
   push:
-    branches:
-      - master
-      - dev
+    branches: [master, dev]
   pull_request:
-    branches:
-      - master
-      - dev
+    branches: [master, dev]
+
+permissions:
+  contents: read
 
 jobs:
-  updateVersion:
+  build:
     runs-on: ubuntu-latest
-
     steps:
-      - uses: actions/checkout@v2
-
-      - name: 使用 Node.js 14.x
-        uses: actions/setup-node@v1
+      - uses: actions/checkout@v6
         with:
-          node-version: '14.x'
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build
 
-      - name: 检查 & 更新
+  update-version:
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      # Push with the workflow's GITHUB_TOKEN, which does not start another run.
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Update version on the triggering revision
+        env:
+          TRIGGER_SHA: ${{ github.sha }}
         run: |
-          echo "---------- MAIN ----------"
-          echo ' 正在安装依赖...';
-          npm i child_process;
-          echo ' 正在执行更新脚本...';
-          node ./script/autoUpdateVersion.js COMMIT="$(git rev-parse --short HEAD)" BRANCH="$(git rev-parse --abbrev-ref HEAD)";
-          echo 'Auto Update Version DONE!';
-
-      - name: 获取 GIT 权限
-        run: |
-          git config --global url."https://fuicou:${{ secrets.GH_TOKEN }}@github.com".insteadOf "https://github.com"
-          git config --global user.email "lf@furry.icu"
-          git config --global user.name "fuicou"
-
-      - name: 推送
-        run: |
-          sreid=$(git rev-parse --short HEAD)
-          rename=$(git log --pretty=format:"%an" $reid -1)
-          BGV=$(node -e "console.log(require('./package.json').version.split('-')[0])");
-          git add . && git commit -m "🚀 V$BGV ↑ [$rename - $sreid]" && git push -u;
-          echo ' 更新成功！'; \
-          echo "---------- MAIN ----------"
-          echo ' 作业完毕。'
+          if [ "$(git rev-parse HEAD)" != "$TRIGGER_SHA" ]; then
+            echo "Branch already moved; the newer revision will update the version."
+            exit 0
+          fi
+          node ./script/autoUpdateVersion.js "COMMIT=$(git rev-parse --short HEAD)" "BRANCH=$GITHUB_REF_NAME"
+          if git diff --quiet -- package.json package-lock.json; then
+            echo "No version change."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add package.json package-lock.json
+          git commit -m "chore: update BTN version"
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"

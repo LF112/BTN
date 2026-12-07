@@ -9,7 +9,7 @@ import React, { useState } from 'react'
 import styled from 'styled-components'
 //[ package ]
 
-import { ReactComponent as UpdateIcon } from 'assets/svg/global_update.svg'
+import UpdateIcon from 'assets/svg/global_update.svg?react'
 //[ assets ]
 
 import Button from 'components/reusable/Button'

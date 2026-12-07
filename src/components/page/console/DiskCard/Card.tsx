@@ -15,7 +15,7 @@ import Progress from 'components/reusable/Progress'
 import OverflowMask from 'components/reusable/Mask/Overflow'
 //[ components ]
 
-import { ReactComponent as DriveIcon } from 'assets/svg/global_drive.svg'
+import DriveIcon from 'assets/svg/global_drive.svg?react'
 //[ assets ]
 
 //=> DOM

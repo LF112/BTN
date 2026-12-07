@@ -5,7 +5,7 @@
  * Copyright (c) 2022 LF112 (futiwolf), All Rights Reserved.
  * 请注意，本项目使用 AGPL v3 开源协议开源，请严格依照开源协议进行不限于编辑、分发等操作。详见 https://www.chinasona.org/gnu/agpl-3.0-cn.html
  */
-import React, { useEffect, useState, useRef } from 'react'
+import React, { useEffect, useState } from 'react'
 import styled from 'styled-components'
 import ReactEChartsCore from 'echarts-for-react/lib/core'
 import * as echarts from 'echarts/core'
@@ -17,6 +17,9 @@ import {
 	GridComponent
 } from 'echarts/components'
 //[ package ]
+
+// ECharts must initialize the full option before updating its axes and series.
+echarts.use([TitleComponent, TooltipComponent, GridComponent, LineChart, CanvasRenderer])
 
 //=> DOM
 export default (props: any) => {
@@ -30,60 +33,16 @@ export default (props: any) => {
 		tipsWidth = '145px'
 	} = props
 
-	//=> Chart DOM
-	const node = useRef<HTMLDivElement>(null) as any
-
-	//=> Chart Data
-	const [xAxisData, setXAxisData] = useState<any[]>([]) // X
-	// Y ↓
-	const [upData, setUpData] = useState<any[]>([])
-	const [downData, setDownData] = useState<any[]>([])
-
-	//=> 侦测更新
+	const [samples, setSamples] = useState<{ time: string; up: any; down: any }[]>([])
 	useEffect(() => {
-		const { current: el } = node
-		if (el) {
-			//=> 获取时间
-			const TIME = new Date()
-			//=> 最大纵向数据
-			const limit = 8
-			if (upData.length >= limit) setUpData(upData.splice(0, 1))
-			if (downData.length >= limit) setDownData(downData.splice(0, 1))
-			if (xAxisData.length >= limit) setXAxisData(xAxisData.splice(0, 1))
-
-			//=> Update Data
-			setDownData([...downData, down])
-			setUpData([...upData, up])
-			setXAxisData([
-				...xAxisData,
-				`${TIME.getHours()}:${TIME.getMinutes()}:${TIME.getSeconds()}`
-			])
-
-			//=> 绘制数据
-			const Echarts = el.getEchartsInstance()
-			Echarts.setOption({
-				xAxis: { data: xAxisData },
-				series: [
-					{ name: 'up', data: upData },
-					{ name: 'down', data: downData }
-				]
-			})
-		}
+		const time = new Date().toLocaleTimeString('en-GB')
+		setSamples(previous => [...previous.slice(-7), { time, up, down }])
 	}, [up, down])
 
-	//=> 装载 ECharts
-	echarts.use([
-		TitleComponent,
-		TooltipComponent,
-		GridComponent,
-		LineChart,
-		CanvasRenderer
-	])
 
 	return (
 		<Main>
 			<ReactEChartsCore
-				ref={node}
 				echarts={echarts}
 				option={{
 					color: color,
@@ -91,7 +50,7 @@ export default (props: any) => {
 					xAxis: {
 						type: 'category',
 						boundaryGap: false,
-						data: xAxisData,
+						data: samples.map(sample => sample.time),
 						axisLine: {
 							show: false
 						},
@@ -127,7 +86,7 @@ export default (props: any) => {
 					series: [
 						{
 							name: 'up',
-							data: upData,
+							data: samples.map(sample => sample.up),
 							circle: 'circle',
 							type: 'line',
 							smooth: true,
@@ -151,7 +110,7 @@ export default (props: any) => {
 						},
 						{
 							name: 'down',
-							data: downData,
+							data: samples.map(sample => sample.down),
 							circle: 'circle',
 							type: 'line',
 							smooth: true,

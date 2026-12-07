@@ -15,7 +15,7 @@ import jsonFormat from 'json-beautify'
 import './oneDark.css'
 //[ css ]
 
-import { ReactComponent as ICON_Triangle } from 'assets/svg/global_triangle.svg'
+import ICON_Triangle from 'assets/svg/global_triangle.svg?react'
 //[ assets ]
 
 import useToggle from 'utils/useToggle'

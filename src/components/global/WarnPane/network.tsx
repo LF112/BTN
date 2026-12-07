@@ -16,7 +16,7 @@ import Taskbar from 'components/reusable/Taskbar'
 import ReConnect from './ReConnect'
 //[ components ]
 
-import { ReactComponent as ICON_HeartRate } from 'assets/svg/global_heartrate.svg'
+import ICON_HeartRate from 'assets/svg/global_heartrate.svg?react'
 
 import { _apiStatus, _aimsJson, _rawJson } from 'store/status'
 import { setRipplesMask } from 'store/animation'
